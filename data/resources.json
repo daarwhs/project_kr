@@ -1,0 +1,32 @@
+{
+  "resources": [
+    {
+      "id": "book-1",
+      "title": "Студент, не сгори!",
+      "type": "book",
+      "author": "Ирина Сазонова",
+      "description": "Практическое руководство по профилактике выгорания у студентов",
+      "link": "https://example.com/book1",
+      "free": true
+    },
+    {
+      "id": "app-1",
+      "title": "Calm",
+      "type": "app",
+      "platform": ["iOS", "Android"],
+      "description": "Приложение для медитации, сна и релаксации",
+      "link": "https://www.calm.com",
+      "free": false,
+      "freeTrial": true
+    },
+    {
+      "id": "course-1",
+      "title": "Управление стрессом для студентов",
+      "type": "course",
+      "platform": "Coursera",
+      "description": "Бесплатный курс по техникам управления стрессом",
+      "link": "https://www.coursera.org/learn/stress-management",
+      "free": true
+    }
+  ]
+}

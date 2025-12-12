@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Упражнения для релакса | MindCare</title>
+    <meta name="description" content="Дыхательные упражнения, медитации и техники заземления для снятия стресса">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="apple-touch-icon" href="../assets/images/логотип.jpg">
+    
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/bem-components.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/buttons.css">
+    <link rel="stylesheet" href="../css/images.css">
+    <link rel="stylesheet" href="../css/notification.css">
+    <link rel="stylesheet" href="../css/readability.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Инициализация темы -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mindcare-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="page">
+    <!-- БЛОК: header -->
+    <header class="header">
+        <div class="header__container container">
+            <a href="../index.html" class="header__logo">
+                <img src="../assets/images/логотип.jpg" alt="MindCare" class="header__logo-icon" loading="eager" onerror="this.style.display='none';">
+                <span class="header__logo-text">MindCare</span>
+            </a>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="../index.html" class="header__nav-link">Главная</a></li>
+                    <li class="header__nav-item"><a href="articles.html" class="header__nav-link">Статьи</a></li>
+                    <li class="header__nav-item"><a href="tests.html" class="header__nav-link">Тесты</a></li>
+                    <li class="header__nav-item"><a href="mood-tracker.html" class="header__nav-link">Дневник</a></li>
+                    <li class="header__nav-item"><a href="exercises.html" class="header__nav-link header__nav-link--active">Упражнения</a></li>
+                    <li class="header__nav-item"><a href="contacts.html" class="header__nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+                    <span class="header__theme-icon">🌙</span>
+                </button>
+            </div>
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Открыть меню">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- БЛОК: main -->
+    <main class="main main--exercises">
+        <div class="container">
+            <div class="section-title">
+                <div class="section-title__icon">
+                    <img src="../assets/images/Упражнения для релакса лого.jpg" alt="Упражнения для релакса" class="section-title__icon-img" loading="eager" onerror="this.style.display='none'; this.parentElement.innerHTML='🧘';">
+                </div>
+                <h1 class="section-title__heading">Упражнения для релакса</h1>
+                <p class="section-title__text">Простые техники, которые помогут быстро снять стресс и тревогу</p>
+            </div>
+
+            <!-- Сетка упражнений -->
+            <div class="exercises-grid" id="exercisesGrid">
+                <!-- Упражнения подгружаются из JSON -->
+            </div>
+        </div>
+    </main>
+
+    <!-- БЛОК: footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2025 MindCare. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="../js/site-controls.js"></script>
+    <script src="../js/main.js" type="module"></script>
+    <script src="../js/exercises.js"></script>
+</body>
+</html>

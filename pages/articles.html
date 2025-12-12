@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полезные статьи | MindCare</title>
+    <meta name="description" content="Статьи о стрессе, выгорании и психическом здоровье для студентов">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="apple-touch-icon" href="../assets/images/логотип.jpg">
+    
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/bem-components.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/buttons.css">
+    <link rel="stylesheet" href="../css/images.css">
+    <link rel="stylesheet" href="../css/articles-full.css">
+    <link rel="stylesheet" href="../css/notification.css">
+    <link rel="stylesheet" href="../css/readability.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Инициализация темы -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mindcare-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="page">
+    <!-- БЛОК: header -->
+    <header class="header">
+        <div class="header__container container">
+            <a href="../index.html" class="header__logo">
+                <img src="../assets/images/логотип.jpg" alt="MindCare" class="header__logo-icon" loading="eager" onerror="this.style.display='none';">
+                <span class="header__logo-text">MindCare</span>
+            </a>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="../index.html" class="header__nav-link">Главная</a></li>
+                    <li class="header__nav-item"><a href="articles.html" class="header__nav-link header__nav-link--active">Статьи</a></li>
+                    <li class="header__nav-item"><a href="tests.html" class="header__nav-link">Тесты</a></li>
+                    <li class="header__nav-item"><a href="mood-tracker.html" class="header__nav-link">Дневник настроения</a></li>
+                    <li class="header__nav-item"><a href="exercises.html" class="header__nav-link">Упражнения</a></li>
+                    <li class="header__nav-item"><a href="contacts.html" class="header__nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+                    <span class="header__theme-icon">🌙</span>
+                </button>
+            </div>
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Открыть меню">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- БЛОК: main -->
+    <main class="main main--articles">
+        <div class="container">
+            <div class="section-title">
+                <div class="section-title__icon">
+                    <img src="../assets/images/статьи лого.jpg" alt="Статьи о психическом здоровье" class="section-title__icon-img" loading="eager" onerror="this.style.display='none'; this.parentElement.innerHTML='📚';">
+                </div>
+                <h1 class="section-title__heading">Статьи о психическом здоровье</h1>
+                <p class="section-title__text">Полезная информация для студентов о стрессе, выгорании и психологическом благополучии</p>
+            </div>
+            
+            <div class="hero__warning" role="alert" style="margin-bottom: 2rem;">
+                <svg class="hero__warning-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+                <p class="hero__warning-text">Эти материалы носят информационный характер и не заменяют консультацию специалиста</p>
+            </div>
+
+            <!-- Список статей -->
+            <div class="articles-grid" id="articlesGrid">
+                <p style="text-align:center;color:var(--color-text-light);padding:4rem;">Загрузка статей...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- БЛОК: footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">MindCare</h3>
+                    <p class="footer__text">Платформа поддержки психического здоровья студентов</p>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Быстрые ссылки</h4>
+                    <ul class="footer__links">
+                        <li class="footer__link-item"><a href="tests.html" class="footer__link">Тесты</a></li>
+                        <li class="footer__link-item"><a href="exercises.html" class="footer__link">Упражнения</a></li>
+                        <li class="footer__link-item"><a href="contacts.html" class="footer__link">Контакты поддержки</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Важная информация</h4>
+                    <p class="footer__disclaimer">
+                        Этот ресурс предоставляет информацию и инструменты самопомощи, но НЕ заменяет профессиональную медицинскую или психологическую помощь.
+                    </p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2025 MindCare. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="../js/site-controls.js"></script>
+    <script src="../js/main.js" type="module"></script>
+    <script src="../js/articles-simple.js"></script>
+</body>
+</html>

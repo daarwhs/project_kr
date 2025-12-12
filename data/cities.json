@@ -1,0 +1,8 @@
+{
+  "cities": [
+    {"id": 1, "name": "Москва", "contactsCount": 8},
+    {"id": 2, "name": "Санкт-Петербург", "contactsCount": 2},
+    {"id": 3, "name": "Онлайн", "contactsCount": 5},
+    {"id": 4, "name": "Вся Россия", "contactsCount": 5}
+  ]
+}

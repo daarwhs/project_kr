@@ -1,0 +1,1190 @@
+/* Цвета и шрифты строго по ТЗ — больше ничего не трогаем */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --color-primary:       #8AA2A9;
+    --color-primary-dark:  : #7A9097;
+    --color-secondary:     #B4A7D6;
+    --color-accent:        #9CAF88;
+    --color-background:    #FDF6E3;
+    --color-bg-light:      #FFFFFF;
+    --color-bg-dark:       #F5F0EB;
+    --font-heading:        'Nunito', sans-serif;
+    --font-body:           'Open Sans', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+}
+
+@import url('variables.css');
+
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: var(--footer-height);
+}
+
+/* ============================================
+   ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ СПЕЦИФИЧНЫХ СТРАНИЦ
+   ============================================ */
+
+/* ============================================
+   БЛОК ARTICLES-FILTERS - ФИЛЬТРЫ СТАТЕЙ
+   ============================================ */
+
+.articles-filters {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-8);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-2);
+    -webkit-overflow-scrolling: touch;
+}
+
+.articles-filter {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-normal);
+    flex-shrink: 0;
+}
+
+.articles-filter:hover {
+    background-color: var(--color-background);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.articles-filter--active {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-dark);
+    border-color: var(--color-primary);
+}
+
+/* ============================================
+   БЛОК ARTICLE-FULL - ПОЛНЫЙ ТЕКСТ СТАТЬИ
+   ============================================ */
+
+.article-full {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-8);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+    display: none;
+}
+
+.article-full--active {
+    display: block;
+    animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.article-full__close {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+    padding: var(--spacing-2);
+    margin-bottom: var(--spacing-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    transition: color var(--transition-fast);
+}
+
+.article-full__close:hover {
+    color: var(--color-primary);
+}
+
+.article-full__title {
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.article-full__meta {
+    display: flex;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.article-full__category {
+    background-color: var(--color-secondary-transparent);
+    color: var(--color-secondary-dark);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.article-full__content {
+    line-height: var(--line-height-relaxed);
+}
+
+.article-full__content h3 {
+    color: var(--color-primary);
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-3);
+}
+
+.article-full__content ul,
+.article-full__content ol {
+    margin-bottom: var(--spacing-4);
+    padding-left: var(--spacing-6);
+}
+
+.article-full__content li {
+    margin-bottom: var(--spacing-2);
+}
+
+.article-full__tip {
+    background-color: var(--color-accent-transparent);
+    border-left: 4px solid var(--color-accent);
+    padding: var(--spacing-4);
+    margin: var(--spacing-6) 0;
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+}
+
+.article-full__tip strong {
+    color: var(--color-accent-dark);
+}
+
+.article-full__actions {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.article-full__action-btn {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    transition: all var(--transition-normal);
+}
+
+.article-full__action-btn:hover {
+    background-color: var(--color-primary-transparent);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* ============================================
+   БЛОК TESTS-HEADER - ЗАГОЛОВОК ТЕСТОВ
+   ============================================ */
+
+.tests-header {
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+}
+
+.tests-header__title {
+    font-size: var(--font-size-3xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.tests-header__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-6);
+    max-width: var(--container-md);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tests-header__warning {
+    background-color: var(--color-warning-transparent);
+    border: 2px solid var(--color-warning);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-lg);
+    max-width: var(--container-md);
+    margin: 0 auto;
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   БЛОК TESTS-GRID - СЕТКА ТЕСТОВ
+   ============================================ */
+
+.tests-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+    margin-bottom: var(--spacing-8);
+}
+
+/* ============================================
+   БЛОК TEST-CARD - КАРТОЧКА ТЕСТА
+   ============================================ */
+
+.test-card {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+    border: 2px solid transparent;
+}
+
+.test-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.test-card--anxiety {
+    border-color: var(--color-secondary);
+}
+
+.test-card--burnout {
+    border-color: var(--color-warning);
+}
+
+.test-card--sleep {
+    border-color: var(--color-primary);
+}
+
+.test-card__header {
+    padding: var(--spacing-6);
+    background: linear-gradient(135deg, var(--color-background) 0%, var(--color-background-light) 100%);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
+/* Иконки в заголовках тестов больше не используются */
+.test-card__icon {
+    display: none;
+}
+
+.test-card__title {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+    margin: 0;
+    flex: 1;
+    font-weight: 700;
+}
+
+.test-card__content {
+    padding: 0 var(--spacing-6) var(--spacing-6);
+}
+
+.test-card__description {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-4);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+.test-card__details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+}
+
+.test-card__details li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.test-card__footer {
+    padding: 0 var(--spacing-6) var(--spacing-6);
+}
+
+/* Стили для .test-card__button перенесены в buttons.css */
+
+/* ============================================
+   БЛОК TEST-WELCOME - ПРИВЕТСТВИЕ ТЕСТА
+   ============================================ */
+
+.test-welcome {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: var(--spacing-8);
+    text-align: center;
+    border: 2px solid var(--color-border-light);
+}
+
+.test-welcome__icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-4);
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.test-welcome__title {
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+}
+
+.test-welcome__text {
+    text-align: center;
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-4);
+}
+
+.test-welcome__instructions {
+    background-color: var(--color-primary-transparent);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+    text-align: left;
+}
+
+.test-welcome__instructions h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-3);
+    font-size: var(--font-size-lg);
+}
+
+.test-welcome__instructions ul {
+    padding-left: var(--spacing-4);
+}
+
+.test-welcome__instructions li {
+    margin-bottom: var(--spacing-2);
+    color: var(--color-text-secondary);
+}
+
+.test-welcome__instructions strong {
+    color: var(--color-primary-dark);
+}
+
+.test-welcome__privacy {
+    background-color: var(--color-accent-transparent);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+    text-align: left;
+}
+
+.test-welcome__privacy h3 {
+    color: var(--color-accent-dark);
+    margin-bottom: var(--spacing-3);
+    font-size: var(--font-size-lg);
+}
+
+.test-welcome__privacy p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.test-welcome__start-btn {
+    padding: var(--spacing-4) var(--spacing-8);
+    background-color: var(--color-primary);
+    color: var(--color-text-on-dark);
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.test-welcome__start-btn:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   БЛОК TESTS-HISTORY - ИСТОРИЯ ТЕСТОВ
+   ============================================ */
+
+.tests-history {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-border-light);
+    text-align: center;
+}
+
+.tests-history__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+}
+
+.tests-history__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+}
+
+.tests-history__empty {
+    text-align: center;
+    padding: var(--spacing-8);
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+.tests-history__actions {
+    display: flex;
+    gap: var(--spacing-3);
+    justify-content: center;
+}
+
+.tests-history__action-btn {
+    padding: var(--spacing-3) var(--spacing-6);
+    background-color: var(--color-background-dark);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.tests-history__action-btn:hover {
+    background-color: var(--color-primary-transparent);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* ============================================
+   БЛОК MOOD-TRACKER-HEADER - ЗАГОЛОВОК ТРЕКЕРА
+   ============================================ */
+
+.mood-tracker-header {
+    text-align: center;
+    margin-bottom: var(--spacing-8);
+}
+
+.mood-tracker-header__title {
+    font-size: var(--font-size-3xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.mood-tracker-header__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-6);
+}
+
+.mood-tracker-header__warning {
+    background-color: var(--color-accent-transparent);
+    border: 2px solid var(--color-accent);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-lg);
+    max-width: var(--container-md);
+    margin: 0 auto;
+    color: var(--color-accent-dark);
+    font-size: var(--font-size-sm);
+}
+
+/* ============================================
+   БЛОК MOOD-TRACKER__LAYOUT - МАКЕТ ТРЕКЕРА
+   ============================================ */
+
+.mood-tracker__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+}
+
+/* ============================================
+   БЛОК MOOD-FORM - ФОРМА ДЛЯ ЗАПИСИ НАСТРОЕНИЯ
+   ============================================ */
+
+.mood-form {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-8);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--color-border-light);
+}
+
+.mood-form__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-6);
+    text-align: center;
+}
+
+.mood-form__scale {
+    margin-bottom: var(--spacing-8);
+}
+
+.mood-form__label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-3);
+    font-size: var(--font-size-md);
+}
+
+/* Специфичные стили для главной страницы */
+
+/* Hero секция */
+.hero__title-highlight {
+    color: var(--color-accent);
+    position: relative;
+    display: inline-block;
+}
+
+.hero__title-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+}
+
+.hero__button-icon {
+    margin-right: var(--spacing-2);
+    vertical-align: middle;
+}
+
+.hero__decoration {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+.hero__circle {
+    position: absolute;
+    border-radius: var(--radius-full);
+    opacity: 0.1;
+}
+
+.hero__circle--1 {
+    width: 200px;
+    height: 200px;
+    background-color: var(--color-primary);
+    top: -100px;
+    right: -50px;
+}
+
+.hero__circle--2 {
+    width: 150px;
+    height: 150px;
+    background-color: var(--color-secondary);
+    bottom: -50px;
+    right: 100px;
+}
+
+.hero__circle--3 {
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-accent);
+    top: 50px;
+    right: -30px;
+}
+
+/* Статистика */
+.stats {
+    background: linear-gradient(135deg, var(--color-primary-transparent) 0%, var(--color-secondary-transparent) 100%);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-12) var(--spacing-6);
+    margin: var(--spacing-12) 0;
+}
+
+.stats__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-8);
+    margin-top: var(--spacing-8);
+}
+
+.stats__item {
+    text-align: center;
+    padding: var(--spacing-6);
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal);
+}
+
+.stats__item:hover {
+    transform: translateY(-4px);
+}
+
+.stats__number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-3);
+    font-family: var(--font-heading);
+}
+
+.stats__description {
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+/* Конфиденциальность */
+.privacy__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-12);
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .privacy__container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.privacy__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.privacy__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+    align-items: start;
+}
+
+.privacy__icon {
+    color: var(--color-accent);
+    margin-top: var(--spacing-1);
+}
+
+.privacy__item-title {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-2);
+}
+
+.privacy__item-text {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Стили для .privacy__illustration удалены - элемент не используется */
+
+/* Модальные окна */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4);
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-dark);
+    opacity: 0.8;
+    z-index: -1;
+}
+
+.modal__container {
+    background-color: var(--color-background-light);
+    border-radius: var(--radius-xl);
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-xl);
+}
+
+.modal--emergency .modal__container {
+    max-width: 600px;
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-6);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal__title {
+    margin: 0;
+    color: var(--color-primary-dark);
+}
+
+.modal__close {
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-text-light);
+    transition: background-color var(--transition-fast);
+}
+
+.modal__close:hover {
+    background-color: var(--color-background-dark);
+}
+
+.modal__body {
+    padding: var(--spacing-6);
+}
+
+.emergency-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+}
+
+.emergency-contact {
+    background-color: var(--color-background-dark);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border-left: 4px solid var(--color-error);
+}
+
+.emergency-contact__title {
+    font-size: var(--font-size-md);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-2);
+}
+
+.emergency-contact__phone {
+    display: block;
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: var(--spacing-2);
+}
+
+.emergency-contact__phone:hover {
+    text-decoration: underline;
+}
+
+.emergency-contact__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.emergency-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.emergency-action {
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-md);
+    border: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+    text-decoration: none;
+}
+
+.emergency-action:first-child {
+    background-color: var(--color-error);
+    color: var(--color-text-on-dark);
+}
+
+.emergency-action:first-child:hover {
+    background-color: var(--color-error);
+}
+
+.emergency-action:last-child {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-secondary);
+}
+
+.emergency-action:last-child:hover {
+    background-color: var(--color-border);
+}
+
+/* Дополнительные стили для дневника настроения */
+
+.mood-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: var(--spacing-2);
+    flex-wrap: wrap;
+}
+
+.mood-scale__button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-background-dark);
+    border: 2px solid var(--color-border);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mood-scale__button:hover,
+.mood-scale__button.mood-scale__button--selected {
+    background: var(--color-accent);
+    border-color: var(--color-accent-dark);
+    color: var(--color-text-on-dark);
+    transform: scale(1.1);
+}
+
+/* Дополнительные стили для модального окна редактирования настроения */
+#editMoodModal .modal__container {
+    max-width: 500px;
+}
+
+#editMoodScale {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-8);
+    gap: var(--spacing-2);
+    flex-wrap: wrap;
+}
+
+/* СТАТЬИ — КРАСИВО, БЕЗ МОДАЛОК, ВСЁ НА СТРАНИЦЕ */
+.article-card {
+    background: var(--color-card-bg);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 3rem;
+    transition: all var(--transition-normal);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.article-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-primary);
+}
+
+.article-card__image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.article-card__content {
+    padding: 2rem;
+}
+
+.article-card__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-4);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.article-card__title-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.article-card__title-link:hover {
+    color: var(--color-accent);
+}
+
+.article-card__excerpt {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-4);
+    line-height: 1.7;
+    font-size: var(--font-size-base);
+}
+
+.article-card__meta {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-4);
+}
+
+.article-card__tag {
+    display: inline-block;
+    background: var(--color-secondary);
+    color: var(--color-text-on-dark);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-4);
+    font-weight: 600;
+}
+
+.article-card__toggle {
+    background: none;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: var(--spacing-3) var(--spacing-8);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    transition: all var(--transition-normal);
+    font-family: var(--font-heading);
+    margin-top: var(--spacing-4);
+}
+
+.article-card__toggle:hover {
+    background: var(--color-accent);
+    color: var(--color-text-on-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Стили для article-card__full перенесены в articles-full.css */
+
+.article-card__full-actions {
+    margin-top: var(--spacing-8);
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+}
+
+.article-card__full-action-button {
+    padding: var(--spacing-3) var(--spacing-6);
+    background: var(--color-background-dark);
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: var(--font-heading);
+    font-weight: 500;
+}
+
+.article-card__full-action-button:hover {
+    background: var(--color-accent);
+    color: var(--color-text-on-dark);
+}
+
+/* УПРАЖНЕНИЯ — КРАСИВО И УДОБНО */
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 2rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.exercises-grid .exercise-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.exercise-card {
+    background: var(--color-card-bg);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-8);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.exercise-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.exercise-card__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-4);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.exercise-card__description {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-8);
+    line-height: var(--line-height-relaxed);
+}
+
+/* Стили для .exercise-card__button перенесены в buttons.css */
+
+.exercise-card__timer {
+    margin-top: var(--spacing-8);
+}
+
+.exercise-card__timer-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--spacing-8);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.exercise-card__timer-circle svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.exercise-card__timer-bg {
+    fill: none;
+    stroke: var(--color-background-dark);
+    stroke-width: 8;
+    opacity: 0.3;
+}
+
+.exercise-card__timer-progress {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;
+}
+
+.exercise-card__timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.exercise-card__timer-phase {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-2);
+}
+
+.exercise-card__timer-seconds {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    font-family: var(--font-heading);
+}
+
+.exercise-card__timer-instruction {
+    background: var(--color-accent-transparent);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-xl);
+    border-left: 4px solid var(--color-accent);
+    margin: var(--spacing-8) 0;
+    color: var(--color-text-primary);
+    line-height: var(--line-height-relaxed);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+/* Стили для .exercise-card__timer-stop перенесены в buttons.css */
+
+/* Стили для контактов находятся в contacts.css */
+

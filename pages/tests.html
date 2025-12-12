@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты самодиагностики | MindCare</title>
+    <meta name="description" content="Анонимные тесты на уровень стресса, тревожности и выгорания для студентов">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="../assets/images/логотип.jpg">
+    <link rel="apple-touch-icon" href="../assets/images/логотип.jpg">
+    
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/bem-components.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tests.css">
+    <link rel="stylesheet" href="../css/buttons.css">
+    <link rel="stylesheet" href="../css/images.css">
+    <link rel="stylesheet" href="../css/notification.css">
+    <link rel="stylesheet" href="../css/readability.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Инициализация темы -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mindcare-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="page">
+    <!-- БЛОК: header -->
+    <header class="header">
+        <div class="header__container container">
+            <a href="../index.html" class="header__logo">
+                <img src="../assets/images/логотип.jpg" alt="MindCare" class="header__logo-icon" loading="eager" onerror="this.style.display='none';">
+                <span class="header__logo-text">MindCare</span>
+            </a>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="../index.html" class="header__nav-link">Главная</a></li>
+                    <li class="header__nav-item"><a href="articles.html" class="header__nav-link">Статьи</a></li>
+                    <li class="header__nav-item"><a href="tests.html" class="header__nav-link header__nav-link--active">Тесты</a></li>
+                    <li class="header__nav-item"><a href="mood-tracker.html" class="header__nav-link">Дневник настроения</a></li>
+                    <li class="header__nav-item"><a href="exercises.html" class="header__nav-link">Упражнения</a></li>
+                    <li class="header__nav-item"><a href="contacts.html" class="header__nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="header__theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+                    <span class="header__theme-icon">🌙</span>
+                </button>
+            </div>
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Открыть меню">
+                <span class="header__menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- БЛОК: main -->
+    <main class="main main--tests">
+        <div class="container">
+            <div class="tests-header">
+                <div class="section-title__icon">
+                    <img src="../assets/images/тесты самодиагностики лого.jpg" alt="Тесты самодиагностики" class="section-title__icon-img" loading="eager" onerror="this.style.display='none'; this.parentElement.innerHTML='📋';">
+                </div>
+                <h1 class="tests-header__title">Тесты самодиагностики</h1>
+                <p class="tests-header__subtitle">Анонимные опросники для оценки вашего психологического состояния</p>
+                <div class="tests-header__warning">
+                    ⚠️ <strong>Важно:</strong> Эти тесты не являются медицинской диагностикой. 
+                    Результаты сохраняются только на вашем устройстве и никуда не передаются.
+                </div>
+            </div>
+
+            <!-- Карточки доступных тестов -->
+            <div class="tests-grid">
+                <!-- Тест 1: Тревожность -->
+                <div class="test-card test-card--anxiety">
+                    <div class="test-card__image-wrapper test-card__image-wrapper--has-image">
+                        <img src="../assets/images/тест 1.jpg" alt="Тест на уровень тревожности" loading="lazy" class="test-card__image" onerror="this.parentElement.classList.remove('test-card__image-wrapper--has-image'); this.remove();">
+                    </div>
+                    <div class="test-card__header">
+                        <h2 class="test-card__title">Тест на уровень тревожности</h2>
+                    </div>
+                    <div class="test-card__content">
+                        <p class="test-card__description">
+                            12 вопросов для оценки уровня тревоги и беспокойства. Поможет определить, насколько стресс влияет на вашу повседневную жизнь.
+                        </p>
+                        <ul class="test-card__details">
+                            <li>⏱️ 5-7 минут</li>
+                            <li>📝 12 вопросов</li>
+                            <li>🔒 Анонимно</li>
+                        </ul>
+                    </div>
+                    <div class="test-card__footer">
+                        <button class="test-card__button" data-test="anxiety">
+                            Начать тест
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Тест 2: Выгорание -->
+                <div class="test-card test-card--burnout">
+                    <div class="test-card__image-wrapper test-card__image-wrapper--has-image">
+                        <img src="../assets/images/тест 2.jpg" alt="Опросник учебного выгорания" loading="lazy" class="test-card__image" onerror="this.parentElement.classList.remove('test-card__image-wrapper--has-image'); this.remove();">
+                    </div>
+                    <div class="test-card__header">
+                        <h2 class="test-card__title">Опросник учебного выгорания</h2>
+                    </div>
+                    <div class="test-card__content">
+                        <p class="test-card__description">
+                            15 вопросов для оценки риска эмоционального выгорания от учебы. Определите, нужен ли вам отдых или изменение подхода к обучению.
+                        </p>
+                        <ul class="test-card__details">
+                            <li>⏱️ 7-10 минут</li>
+                            <li>📝 15 вопросов</li>
+                            <li>🔒 Анонимно</li>
+                        </ul>
+                    </div>
+                    <div class="test-card__footer">
+                        <button class="test-card__button" data-test="burnout">
+                            Начать тест
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Тест 3: Сон -->
+                <div class="test-card test-card--sleep">
+                    <div class="test-card__image-wrapper test-card__image-wrapper--has-image">
+                        <img src="../assets/images/тест 3.jpg" alt="Оценка качества сна" loading="lazy" class="test-card__image" onerror="this.parentElement.classList.remove('test-card__image-wrapper--has-image'); this.remove();">
+                    </div>
+                    <div class="test-card__header">
+                        <h2 class="test-card__title">Оценка качества сна</h2>
+                    </div>
+                    <div class="test-card__content">
+                        <p class="test-card__description">
+                            10 вопросов о ваших привычках сна. Поможет понять, насколько качественно вы отдыхаете и как это влияет на ваше состояние.
+                        </p>
+                        <ul class="test-card__details">
+                            <li>⏱️ 3-5 минут</li>
+                            <li>📝 10 вопросов</li>
+                            <li>🔒 Анонимно</li>
+                        </ul>
+                    </div>
+                    <div class="test-card__footer">
+                        <button class="test-card__button" data-test="sleep">
+                            Начать тест
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Область для прохождения теста -->
+            <div id="testArea" class="test-area">
+                <div class="test-welcome" id="testWelcome">
+                    <div class="test-welcome__icon">📋</div>
+                    <h2 class="test-welcome__title">Выберите тест</h2>
+                    <p class="test-welcome__text">
+                        Пройдите анонимный тест и получите рекомендации.<br>
+                        Все данные сохраняются только на вашем устройстве.
+                    </p>
+                </div>
+            </div>
+
+            <!-- История пройденных тестов -->
+            <div class="tests-history" id="testsHistory">
+                <h2 class="tests-history__title">История ваших тестов</h2>
+                
+                <div class="tests-history__list" id="testsHistoryList">
+                    <!-- Данные подгрузятся из localStorage -->
+                </div>
+                
+                <div class="tests-history__empty" id="testsHistoryEmpty">
+                    <p>Вы ещё не проходили тесты. Результаты будут сохраняться здесь после прохождения.</p>
+                </div>
+                
+                <div class="tests-history__actions">
+                    <button class="tests-history__action-btn" id="clearTestHistory">
+                        Очистить историю
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- БЛОК: footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">Конфиденциальность</h3>
+                    <p class="footer__text">Все тесты анонимны. Данные хранятся только в вашем браузере.</p>
+                </div>
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Помните</h4>
+                    <p class="footer__disclaimer">
+                        Эти тесты не ставят диагнозов. При серьезных проблемах обратитесь к специалисту.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно с результатами теста -->
+    <div class="modal modal--test-results" id="testResultsModal" hidden>
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h3 class="modal__title" id="testResultsTitle">Результаты теста</h3>
+                <button class="modal__close" id="closeTestResults" data-modal-close aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal__body" id="testResultsBody">
+                <!-- Результаты будут вставлены сюда -->
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--primary" id="saveTestResultsBtn">Сохранить результаты</button>
+                <button class="btn btn--secondary" data-modal-close>Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="../js/site-controls.js"></script>
+    <script src="../js/main.js" type="module"></script>
+    <script src="../js/tests.js"></script>
+</body>
+</html>

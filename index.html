@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Поддержка психического здоровья студентов</title>
+    <meta name="description" content="Платформа для поддержки психического здоровья студентов с инструментами самопомощи, конфиденциальной диагностикой и базой контактов специалистов">
+    <meta name="keywords" content="психическое здоровье, студенты, стресс, выгорание, самопомощь, психологическая помощь">
+    <meta name="author" content="MindCare">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mindcare.example.com">
+    <meta property="og:title" content="MindCare - Поддержка психического здоровья студентов">
+    <meta property="og:description" content="Инструменты самопомощи, анонимные тесты и контакты психологической поддержки для студентов">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="MindCare - Поддержка психического здоровья студентов">
+    <meta name="twitter:description" content="Инструменты самопомощи, анонимные тесты и контакты психологической поддержки для студентов">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8AA2A9">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="assets/images/логотип.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="assets/images/логотип.jpg">
+    <link rel="apple-touch-icon" href="assets/images/логотип.jpg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/bem-components.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/images.css">
+    <link rel="stylesheet" href="css/notification.css">
+    <link rel="stylesheet" href="css/readability.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Инициализация темы до загрузки контента (предотвращает мерцание) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mindcare-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    
+    <!-- No-JS fallback -->
+    <noscript>
+        <style>
+            .page__js-warning {
+                display: block !important;
+                background: #FF9800;
+                color: white;
+                padding: 1rem;
+                text-align: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 9999;
+            }
+        </style>
+    </noscript>
+</head>
+<body class="page">
+    <!-- No-JS Warning -->
+    <div class="page__js-warning" style="display: none;">
+        ⚠️ Для полной функциональности сайта включите JavaScript в настройках браузера
+    </div>
+
+    <!-- БЛОК: header (шапка сайта) -->
+    <header class="header" id="header">
+        <div class="header__container container">
+            <!-- Логотип -->
+            <a href="index.html" class="header__logo" aria-label="MindCare - На главную">
+                <img src="assets/images/логотип.jpg" alt="MindCare" class="header__logo-icon" loading="eager" onerror="this.style.display='none';">
+                <span class="header__logo-text">MindCare</span>
+            </a>
+
+            <!-- Основная навигация -->
+            <nav class="header__nav" id="mainNav" aria-label="Основная навигация">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item">
+                        <a href="index.html" class="header__nav-link header__nav-link--active" aria-current="page">
+                            Главная
+                        </a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="pages/articles.html" class="header__nav-link">
+                            Статьи
+                        </a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="pages/tests.html" class="header__nav-link">
+                            Тесты
+                        </a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="pages/mood-tracker.html" class="header__nav-link">
+                            Дневник настроения
+                        </a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="pages/exercises.html" class="header__nav-link">
+                            Упражнения
+                        </a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="pages/contacts.html" class="header__nav-link">
+                            Контакты
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Действия в шапке -->
+            <div class="header__actions">
+                <!-- Переключатель темы -->
+                <button class="header__theme-toggle" data-theme-toggle aria-label="Переключить тему" title="Переключить тему">
+                    <span class="header__theme-icon">🌙</span>
+                </button>
+            </div>
+
+            <!-- Кнопка меню для мобильных -->
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__menu-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- БЛОК: hero (главный баннер) -->
+    <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <div class="hero__image-wrapper">
+                    <img src="assets/images/главная страница.jpg" alt="Психологическое здоровье студентов" class="hero__image-img" loading="eager">
+                </div>
+                <h1 class="hero__title" id="heroTitle">
+                    Психологические трудности — <span class="hero__title-highlight">обычная часть</span> студенческой жизни
+                </h1>
+                
+                <p class="hero__text">
+                    На этой платформе вы найдете инструменты для самопомощи, анонимную диагностику 
+                    и контакты психологической поддержки. Все данные хранятся только на вашем устройстве.
+                </p>
+                
+                <div class="hero__buttons">
+                    <a href="pages/tests.html" class="hero__button hero__button--primary">
+                        <svg class="hero__button-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        Пройти тест самодиагностики
+                    </a>
+                    
+                    <a href="pages/exercises.html" class="hero__button hero__button--secondary">
+                        <svg class="hero__button-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                        Попробовать упражнения
+                    </a>
+                </div>
+                
+                <!-- Важное предупреждение -->
+                <div class="hero__warning" role="alert" aria-label="Важная информация">
+                    <svg class="hero__warning-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                    <p class="hero__warning-text">
+                        Этот ресурс предоставляет информацию и инструменты самопомощи, 
+                        но <strong>НЕ заменяет</strong> профессиональную медицинскую или психологическую помощь. 
+                        При серьезных проблемах обратитесь к специалисту.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Декоративный элемент -->
+            <div class="hero__decoration" aria-hidden="true">
+                <div class="hero__circle hero__circle--1"></div>
+                <div class="hero__circle hero__circle--2"></div>
+                <div class="hero__circle hero__circle--3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК: main (основной контент) -->
+    <main class="main" id="main">
+        <div class="container">
+            <!-- БЛОК: quick-access (быстрый доступ) -->
+            <section class="quick-access" aria-labelledby="quickAccessTitle">
+                <header class="quick-access__header">
+                    <h2 class="quick-access__title" id="quickAccessTitle">Быстрый доступ к инструментам</h2>
+                    <p class="quick-access__subtitle">
+                        Выберите нужный инструмент для работы над своим психическим здоровьем
+                    </p>
+                </header>
+                
+                <div class="quick-access__grid">
+                    <!-- Карточка: Тесты -->
+                    <article class="quick-access__card" data-category="tests">
+                        <div class="quick-access__card-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <rect x="8" y="6" width="32" height="36" rx="4" fill="#8AA2A9" opacity="0.2"/>
+                                <rect x="8" y="6" width="32" height="36" rx="4" stroke="#8AA2A9" stroke-width="2" fill="none"/>
+                                <line x1="14" y1="16" x2="34" y2="16" stroke="#8AA2A9" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="14" y1="22" x2="30" y2="22" stroke="#8AA2A9" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="14" y1="28" x2="34" y2="28" stroke="#8AA2A9" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="36" r="3" fill="#8AA2A9"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-access__card-title">Самодиагностика</h3>
+                        <p class="quick-access__card-text">
+                            Анонимные тесты на уровень стресса, тревожности и выгорания. 
+                            Результаты сохраняются только на вашем устройстве.
+                        </p>
+                        <div class="quick-access__card-meta">
+                            <span class="quick-access__card-meta-item">🔒 Конфиденциально</span>
+                            <span class="quick-access__card-meta-item">📊 3 теста</span>
+                        </div>
+                        <a href="pages/tests.html" class="quick-access__card-link">
+                            Пройти тест
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Карточка: Дневник настроения -->
+                    <article class="quick-access__card" data-category="mood">
+                        <div class="quick-access__card-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <rect x="10" y="8" width="28" height="32" rx="2" fill="#B4A7D6" opacity="0.2"/>
+                                <rect x="10" y="8" width="28" height="32" rx="2" stroke="#B4A7D6" stroke-width="2" fill="none"/>
+                                <line x1="16" y1="16" x2="32" y2="16" stroke="#B4A7D6" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="16" y1="22" x2="28" y2="22" stroke="#B4A7D6" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M16 28 Q20 24, 24 28 T32 28" stroke="#B4A7D6" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-access__card-title">Дневник настроения</h3>
+                        <p class="quick-access__card-text">
+                            Отслеживайте свое эмоциональное состояние, находите закономерности 
+                            и следите за прогрессом с помощью графиков.
+                        </p>
+                        <div class="quick-access__card-meta">
+                            <span class="quick-access__card-meta-item">📈 Графики</span>
+                            <span class="quick-access__card-meta-item">💭 Заметки</span>
+                        </div>
+                        <a href="pages/mood-tracker.html" class="quick-access__card-link">
+                            Открыть дневник
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Карточка: Упражнения -->
+                    <article class="quick-access__card" data-category="exercises">
+                        <div class="quick-access__card-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <circle cx="24" cy="24" r="18" fill="#9CAF88" opacity="0.2"/>
+                                <circle cx="24" cy="24" r="18" stroke="#9CAF88" stroke-width="2" fill="none"/>
+                                <circle cx="24" cy="18" r="4" fill="#9CAF88"/>
+                                <path d="M16 32c0-4 3.58-8 8-8s8 4 8 8" stroke="#9CAF88" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <circle cx="20" cy="14" r="2" fill="#9CAF88"/>
+                                <circle cx="28" cy="14" r="2" fill="#9CAF88"/>
+                                <circle cx="20" cy="34" r="2" fill="#9CAF88"/>
+                                <circle cx="28" cy="34" r="2" fill="#9CAF88"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-access__card-title">Техники самопомощи</h3>
+                        <p class="quick-access__card-text">
+                            Дыхательные упражнения, медитации и техники релаксации 
+                            для снижения тревоги и стресса. С таймерами и инструкциями.
+                        </p>
+                        <div class="quick-access__card-meta">
+                            <span class="quick-access__card-meta-item">🌬️ Дыхание</span>
+                            <span class="quick-access__card-meta-item">🧘 Медитация</span>
+                        </div>
+                        <a href="pages/exercises.html" class="quick-access__card-link">
+                            Начать упражнение
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Карточка: Контакты -->
+                    <article class="quick-access__card" data-category="contacts">
+                        <div class="quick-access__card-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                                <rect x="12" y="6" width="24" height="36" rx="3" fill="#8AA2A9" opacity="0.2"/>
+                                <rect x="12" y="6" width="24" height="36" rx="3" stroke="#8AA2A9" stroke-width="2" fill="none"/>
+                                <circle cx="24" cy="18" r="4" fill="#8AA2A9"/>
+                                <path d="M16 28c0-3 3.5-6 8-6s8 3 8 6" stroke="#8AA2A9" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <line x1="18" y1="36" x2="30" y2="36" stroke="#8AA2A9" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-access__card-title">Контакты поддержки</h3>
+                        <p class="quick-access__card-text">
+                            Телефоны доверия, психологические службы вузов и онлайн-консультации. 
+                            Фильтрация по типу помощи и местоположению.
+                        </p>
+                        <div class="quick-access__card-meta">
+                            <span class="quick-access__card-meta-item">📞 Телефоны</span>
+                            <span class="quick-access__card-meta-item">🎓 ВУЗы</span>
+                        </div>
+                        <a href="pages/contacts.html" class="quick-access__card-link">
+                            Найти помощь
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- БЛОК: articles-preview (превью статей) -->
+            <section class="articles-preview" aria-labelledby="articlesTitle">
+                <header class="articles-preview__header">
+                    <h2 class="articles-preview__title" id="articlesTitle">Полезные статьи</h2>
+                    <p class="articles-preview__subtitle">
+                        Информационные материалы о психическом здоровье, написанные специально для студентов
+                    </p>
+                    <a href="pages/articles.html" class="articles-preview__link-all">
+                        Все статьи
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </header>
+                
+                <div class="articles-preview__grid">
+                    <!-- Статья 1 -->
+                    <article class="article-card" data-category="stress">
+                        <div class="article-card__image">
+                            <img src="assets/images/фон для статьи 1.jpg" 
+                                 alt="Студент делает перерыв во время учебы" 
+                                 loading="lazy"
+                                 width="400"
+                                 height="200">
+                        </div>
+                        <div class="article-card__content">
+                            <span class="article-card__category" aria-label="Категория: Стресс">Стресс</span>
+                            <h3 class="article-card__title">
+                                <a href="pages/articles.html#stress-session" class="article-card__title-link">
+                                    Как справляться со стрессом во время сессии
+                                </a>
+                            </h3>
+                            <p class="article-card__excerpt">
+                                Практические стратегии управления стрессом в период экзаменов и зачетов. 
+                                Узнайте, как сохранять спокойствие и эффективность...
+                            </p>
+                            <div class="article-card__meta">
+                                <time class="article-card__date" datetime="2024-01-15">15 января 2024</time>
+                                <span class="article-card__read-time" aria-label="Время чтения: 5 минут">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                    5 мин
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Статья 2 -->
+                    <article class="article-card" data-category="burnout">
+                        <div class="article-card__image">
+                            <img src="assets/images/фон для статьи 2.jpg" 
+                                 alt="Уставший студент за компьютером" 
+                                 loading="lazy"
+                                 width="400"
+                                 height="200">
+                        </div>
+                        <div class="article-card__content">
+                            <span class="article-card__category" aria-label="Категория: Выгорание">Выгорание</span>
+                            <h3 class="article-card__title">
+                                <a href="pages/articles.html#burnout-signs" class="article-card__title-link">
+                                    Признаки учебного выгорания и что с этим делать
+                                </a>
+                            </h3>
+                            <p class="article-card__excerpt">
+                                Как распознать выгорание на ранней стадии и предотвратить его развитие. 
+                                Простые шаги для восстановления энергии...
+                            </p>
+                            <div class="article-card__meta">
+                                <time class="article-card__date" datetime="2024-01-10">10 января 2024</time>
+                                <span class="article-card__read-time" aria-label="Время чтения: 7 минут">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                    7 мин
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Статья 3 -->
+                    <article class="article-card" data-category="myths">
+                        <div class="article-card__image">
+                            <img src="assets/images/фон для статьи 3.jpg" 
+                                 alt="Люди обсуждают психологическое здоровье" 
+                                 loading="lazy"
+                                 width="400"
+                                 height="200">
+                        </div>
+                        <div class="article-card__content">
+                            <span class="article-card__category" aria-label="Категория: Мифы">Мифы</span>
+                            <h3 class="article-card__title">
+                                <a href="pages/articles.html#myths-facts" class="article-card__title-link">
+                                    Мифы и факты о психологическом здоровье
+                                </a>
+                            </h3>
+                            <p class="article-card__excerpt">
+                                Разбираем самые распространенные мифы о психическом здоровье 
+                                и заменяем их научными фактами...
+                            </p>
+                            <div class="article-card__meta">
+                                <time class="article-card__date" datetime="2024-01-05">5 января 2024</time>
+                                <span class="article-card__read-time" aria-label="Время чтения: 6 минут">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                    6 мин
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- БЛОК: stats (статистика) -->
+            <section class="stats" aria-labelledby="statsTitle">
+                <div class="stats__container">
+                    <h2 class="stats__title" id="statsTitle">Почему это важно?</h2>
+                    <p class="stats__subtitle">
+                        Психическое здоровье влияет на все аспекты студенческой жизни
+                    </p>
+                    
+                    <div class="stats__grid">
+                        <div class="stats__item">
+                            <div class="stats__number" aria-label="75 процентов">75%</div>
+                            <div class="stats__description">
+                                студентов испытывают значительный стресс во время учебы
+                            </div>
+                        </div>
+                        
+                        <div class="stats__item">
+                            <div class="stats__number" aria-label="40 процентов">40%</div>
+                            <div class="stats__description">
+                                студентов сталкиваются с симптомами выгорания
+                            </div>
+                        </div>
+                        
+                        <div class="stats__item">
+                            <div class="stats__number" aria-label="60 процентов">60%</div>
+                            <div class="stats__description">
+                                студентов не обращаются за помощью из-за стигмы
+                            </div>
+                        </div>
+                        
+                        <div class="stats__item">
+                            <div class="stats__number" aria-label="90 процентов">90%</div>
+                            <div class="stats__description">
+                                студентов отмечают улучшение состояния после использования техник самопомощи
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция конфиденциальности -->
+            <section class="privacy" aria-labelledby="privacyTitle">
+                <div class="privacy__container">
+                    <div class="privacy__content">
+                        <h2 class="privacy__title" id="privacyTitle">Конфиденциальность и безопасность</h2>
+                        
+                        <ul class="privacy__list">
+                            <li class="privacy__item">
+                                <svg class="privacy__icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="privacy__item-title">Все данные локально</h3>
+                                    <p class="privacy__item-text">
+                                        Результаты тестов, записи дневника настроения и история упражнений 
+                                        хранятся только на вашем устройстве. Никакие данные не отправляются на сервер.
+                                    </p>
+                                </div>
+                            </li>
+                            
+                            <li class="privacy__item">
+                                <svg class="privacy__icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8.9 6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H8.9V6z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="privacy__item-title">Анонимность</h3>
+                                    <p class="privacy__item-text">
+                                        Не требуется регистрация, email или телефон. Вы можете использовать 
+                                        все инструменты полностью анонимно.
+                                    </p>
+                                </div>
+                            </li>
+                            
+                            <li class="privacy__item">
+                                <svg class="privacy__icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/>
+                                </svg>
+                                <div>
+                                    <h3 class="privacy__item-title">Контроль над данными</h3>
+                                    <p class="privacy__item-text">
+                                        Вы можете в любой момент удалить все свои данные через настройки. 
+                                        Все хранится в вашем браузере и под вашим контролем.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- БЛОК: footer (подвал) -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container container">
+            <div class="footer__content">
+                <!-- Информация о проекте -->
+                <div class="footer__section">
+                    <div class="footer__logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                            <circle cx="16" cy="16" r="14" fill="var(--color-primary)" opacity="0.2"/>
+                            <path d="M16 8C11.58 8 8 11.58 8 16s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="var(--color-primary)"/>
+                            <circle cx="16" cy="16" r="4" fill="var(--color-accent)"/>
+                        </svg>
+                        <span class="footer__logo-text">MindCare</span>
+                    </div>
+                    <p class="footer__description">
+                        Платформа поддержки психического здоровья студентов с инструментами 
+                        самопомощи, конфиденциальной диагностикой и базой контактов специалистов.
+                    </p>
+                </div>
+                
+                <!-- Быстрые ссылки -->
+                <div class="footer__section">
+                    <h3 class="footer__title">Инструменты</h3>
+                    <ul class="footer__links">
+                        <li class="footer__link-item">
+                            <a href="pages/tests.html" class="footer__link">Тесты самодиагностики</a>
+                        </li>
+                        <li class="footer__link-item">
+                            <a href="pages/mood-tracker.html" class="footer__link">Дневник настроения</a>
+                        </li>
+                        <li class="footer__link-item">
+                            <a href="pages/exercises.html" class="footer__link">Упражнения</a>
+                        </li>
+                        <li class="footer__link-item">
+                            <a href="pages/articles.html" class="footer__link">Статьи</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Контакты помощи -->
+                <div class="footer__section">
+                    <h3 class="footer__title">Помощь</h3>
+                    <ul class="footer__links">
+                        <li class="footer__link-item">
+                            <a href="pages/contacts.html" class="footer__link">Контакты поддержки</a>
+                        </li>
+                        <li class="footer__link-item">
+                            <button class="footer__link footer__link--emergency" id="footerEmergencyBtn">
+                                🚨 Экстренная помощь
+                            </button>
+                        </li>
+                        <li class="footer__link-item">
+                            <a href="mailto:support@mindcare.example.com" class="footer__link">Обратная связь</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Важная информация -->
+                <div class="footer__section footer__section--wide">
+                    <div class="footer__disclaimer" role="alert">
+                        <h4 class="footer__disclaimer-title">⚠️ Важная информация</h4>
+                        <p class="footer__disclaimer-text">
+                            Этот ресурс предоставляет информацию и инструменты самопомощи, 
+                            но <strong>НЕ заменяет</strong> профессиональную медицинскую или психологическую помощь. 
+                            При серьезных проблемах обратитесь к специалисту.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Нижняя часть футера -->
+            <div class="footer__bottom">
+                <div class="footer__copyright">
+                    © 2024 MindCare. Все права защищены.
+                </div>
+                
+                <div class="footer__links-bottom">
+                    <button class="footer__link-bottom" onclick="showPrivacyModal()">Конфиденциальность</button>
+                    <button class="footer__link-bottom" onclick="showTermsModal()">Условия использования</button>
+                    <button class="footer__link-bottom" onclick="clearAllData()">Очистить мои данные</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для экстренной помощи -->
+    <div class="modal modal--emergency" id="emergencyModal" role="dialog" aria-labelledby="emergencyModalTitle" aria-modal="true" hidden>
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title" id="emergencyModalTitle">🚨 Экстренная помощь</h2>
+                <button class="modal__close" id="closeEmergencyModal" data-modal-close aria-label="Закрыть">×</button>
+            </div>
+            
+            <div class="modal__body">
+                <div class="emergency-contacts" id="emergencyContactsList">
+                    <div class="emergency-contact">
+                        <h3 class="emergency-contact__title">Телефон доверия</h3>
+                        <a href="tel:88002000122" class="emergency-contact__phone">📞 8-800-2000-122</a>
+                        <p class="emergency-contact__description">Бесплатная психологическая помощь (круглосуточно)</p>
+                    </div>
+                    <div class="emergency-contact">
+                        <h3 class="emergency-contact__title">Телефон доверия для студентов</h3>
+                        <a href="tel:88002004747" class="emergency-contact__phone">📞 8-800-200-47-47</a>
+                        <p class="emergency-contact__description">Бесплатная психологическая помощь студентам</p>
+                    </div>
+                </div>
+                <div class="emergency-actions">
+                    <button class="emergency-action" data-quick-exit>🚪 Быстрый выход с сайта</button>
+                    <a href="pages/contacts.html" class="emergency-action">📋 Все контакты поддержки</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно конфиденциальности -->
+    <div class="modal modal--privacy" id="privacyModal" role="dialog" aria-labelledby="privacyModalTitle" aria-modal="true" hidden>
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title" id="privacyModalTitle">Конфиденциальность</h2>
+                <button class="modal__close" data-modal-close aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal__body">
+                <p>Все данные хранятся только в вашем браузере:</p>
+                <ul>
+                    <li>Результаты тестов сохраняются в localStorage</li>
+                    <li>Записи дневника настроения хранятся локально</li>
+                    <li>История упражнений сохраняется на вашем устройстве</li>
+                    <li>Никакие данные не отправляются на сервер</li>
+                    <li>Не требуется регистрация или личные данные</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="js/utils.js"></script>
+    <script src="js/site-controls.js"></script>
+    <script src="js/main.js" type="module"></script>
+    
+    <!-- Инициализация модальных окон и функций страницы -->
+    <script>
+        // Инициализация модальных окон
+        function initModals() {
+            // Открытие модального окна экстренной помощи
+            const emergencyBtn = document.getElementById('footerEmergencyBtn');
+            if (emergencyBtn) {
+                emergencyBtn.addEventListener('click', function() {
+                    const modal = document.getElementById('emergencyModal');
+                    if (modal) {
+                        modal.hidden = false;
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            }
+            
+            // Закрытие модальных окон
+            document.querySelectorAll('[data-modal-close]').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    const modal = this.closest('.modal');
+                    if (modal && (e.target === this || this.classList.contains('modal__close'))) {
+                        modal.hidden = true;
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+            
+            // Закрытие по Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal:not([hidden])').forEach(modal => {
+                        modal.hidden = true;
+                        document.body.style.overflow = '';
+                    });
+                }
+            });
+        }
+        
+        // Показ модального окна конфиденциальности
+        function showPrivacyModal() {
+            const modal = document.getElementById('privacyModal');
+            if (modal) {
+                modal.hidden = false;
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Показ модального окна условий использования
+        function showTermsModal() {
+            alert('Условия использования:\n\n1. Этот ресурс предназначен для информационных целей\n2. Не заменяет профессиональную медицинскую помощь\n3. Все данные хранятся локально\n4. Использование на ваш страх и риск');
+        }
+        
+        // Очистка всех данных пользователя
+        function clearAllData() {
+            if (confirm('Вы уверены, что хотите удалить все ваши данные (тесты, записи настроения, историю упражнений)? Это действие нельзя отменить.')) {
+                localStorage.clear();
+                alert('Все ваши данные удалены. Страница будет перезагружена.');
+                location.reload();
+            }
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initModals();
+        });
+    </script>
+</body>
+</html>
